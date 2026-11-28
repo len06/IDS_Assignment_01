@@ -1,1 +1,70 @@
 \section*{\textbf{\underline{Question 1}}}
+\textbf{(a)} The columns of data and street are not included because the describe() method only accepts numeric columns. However, date and street are categorical columns. The resulting table after using the describe() method is:
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lrrr}
+        \hline
+        {} & \textbf{fahrzeuge} & \textbf{verstoesse}\\
+        \hline
+        count & 2564    & 2564   \\
+        mean  & 733.48  & 35.71  \\
+        std   & 654.01  & 37.52  \\
+        min   & 12.00   & 0.00   \\
+        25\%  & 298.75  & 12.00  \\
+        50\%  & 541.50  & 24.00  \\
+        75\%  & 964.25  & 45.00  \\
+        max   & 5635.00 & 360.00 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{(b)} i. The plot for the number of trap deployments per day:
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig-Question_1b.pdf}
+\end{figure*}
+
+ii. There were a larger number of trap deployments on the weekday (2,315 deployments) as compared to the weekends (247 deployments).
+
+\textbf{(c)} i. The width of a single bin is 12 and the interval ranges for the first two bins are $[0, 12)$ and $[12, 24)$
+\\ ii. The resulting histogram for the distribution of the verstoesse feature:
+\begin{figure*}[htbp]
+        \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig-Question_1c.pdf}
+\end{figure*}
+
+iii. A visual problem would occur if we used a bar plot without binning, because a separate bar for every distinct violation count would produce many narrow and potentially sparse bars. These narrow bars would make the overall distribution more difficult to be recognised. Binning helps combine the neigbouring values and makes the main concentration and the tail easier to see.
+
+iv. The distribution is skewed heavily to the right. Most of the trap deployments record only a few violations, which explains the peak on the left of the histogram. On the other hand, only a few trap deployments were able to capture large counts of violations, which explains the far right tail of the histogram.
+
+\textbf{(d)} i. The details of the traffic categories were:
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        \textbf{Traffic category}
+        & \textbf{Median}
+        & \textbf{Q1}
+        & \textbf{Q3}
+        & \textbf{IQR}
+        & \textbf{Lower fence}
+        & \textbf{Upper fence} \\
+        \midrule
+        Low Traffic    &  9 &  6 & 13 &  7 &  -4.5 &  23.5 \\
+        Medium Traffic & 25 & 20 & 30 & 10 &   5.0 &  45.0 \\
+        High Traffic   & 60 & 46 & 85 & 39 & -12.5 & 143.5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+ii. The resulting box plot of the traffic categories were:
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig-Question_1d.pdf}
+\end{figure*}
+
+\pagebreak iii. The median increases from 9 to 25 to 60 as the traffic volume increases. This is also the case for IQR, which increases from 7 to 10 to 30 as the traffic volume increases. The differences in IQR should be interpreted with caution, because the tertiles contain approximately equal number of deployments but do not cover equally wide traffic volume intervals, so the larger IQR in the high traffic category should not be easily interpreted as more variable driver behaviour.
