@@ -1,1 +1,97 @@
 \section*{\textbf{\underline{Question 4}}}
+\subsection*{4(a) Training and test days}
+\textbf{(i--iii)} A measured day had at least one deployment in Aachen. For each such day, we predicted whether each of the eight regions had a trap. We trained on 368 days before 1 October 2025 and tested on 238 days in 2025/26. The training hit rate was $1{,}149/2{,}944=39.03\%$. Using this rate for every prediction gave a test log-loss of 0.68.
+
+\textbf{(iv)} A random split could put later observations in the training set, leaking information that would only become available after the day we are trying to predict. Deployment patterns can persist across nearby days or change over time, so mixing dates can make test scores too optimistic. A chronological split lets us learn from past deployments and check whether those patterns still hold in the next season.
+
+\subsection*{4(b) Base features}
+For each region, we used up to 60 previous measured days. The smoothed rate $p=(\mathrm{hits}+1)/(\mathrm{days}+2)$ adds one hit and one miss, keeping $p$ between zero and one for the logit $\log(p/(1-p))$. We grouped calendar days since the last hit into 1, 2, 3, 4--7 and 8+ (including no earlier hit), and combined Saturday and Sunday. The first 20 measured days supplied history. Table~\ref{tab:rows} shows the first five training rows and Figure~\ref{fig:base} shows the feature distributions.
+
+\begin{center}
+\captionof{table}{First five training rows. A hit means at least one deployment; weekday 5 is the weekend.}\label{tab:rows}
+\begin{tabular}{lrrrrrl}
+\toprule
+Date & Region & Hit & Logit frequency & Lag (days) & Weekday & Split\\
+\midrule
+2020-10-25 & 0 & 1 & $-0.37$ & 2 & 5 & train\\
+2020-10-25 & 1 & 0 & $-0.18$ & 1 & 5 & train\\
+2020-10-25 & 2 & 1 & $-0.37$ & 4--7 & 5 & train\\
+2020-10-25 & 3 & 0 & 0.18 & 1 & 5 & train\\
+2020-10-25 & 4 & 0 & 0.00 & 3 & 5 & train\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/notebook-2/4b-base-features.png}
+\captionof{figure}{Recent frequency, time since the last hit and weekday in the training set.}\label{fig:base}
+\end{center}
+
+\subsection*{4(c) Baselines}
+\textbf{(i)} The static baseline used each region's training hit rate. Recent frequency used its smoothed rate over the last 60 measured days. Table~\ref{tab:scores} reports the three baselines on the same test set.
+
+\textbf{(ii)} Both regional baselines beat the constant rate, and recent frequency had the lowest unrounded log-loss and the highest day AUC. Day AUC ranks regions within each day and averages the daily scores. This measures how well we choose among regions on a given day. The constant baseline gives all regions the same score, so every hit/no-hit pair ties and earns half credit. Its day AUC is therefore 0.50.
+
+\subsection*{4(d) Model comparison}
+\textbf{(i)} We tuned by log-loss on five time-ordered folds, expanding the training window each time. The selected settings were $C=0.10$ for logistic regression, eight frequency bins and $\alpha=1$ for naive Bayes, and one hidden layer of eight units with $\alpha=1$ for the MLP.
+
+\begin{center}
+\captionof{table}{Test scores for the three baselines in 4(c) and the three trained models in 4(d).}\label{tab:scores}
+\begin{tabular}{lrrr}
+\toprule
+Model & Log-loss & ROC AUC & Day AUC\\
+\midrule
+Constant rate & 0.68 & 0.50 & 0.50\\
+Static popularity & 0.64 & 0.66 & 0.69\\
+Recent frequency & 0.64 & 0.67 & 0.71\\
+\midrule
+Logistic regression & 0.60 & 0.73 & 0.71\\
+Categorical naive Bayes & 0.61 & 0.73 & 0.69\\
+MLP & 0.61 & 0.73 & 0.71\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{(ii)} Logistic regression had the lowest log-loss (0.60), followed by naive Bayes and the MLP (both 0.61 in Table~\ref{tab:scores}). All three beat the baselines (0.64--0.68). For ranking regions within a day, recent frequency, logistic regression and the MLP scored about 0.71, with day AUC differences below the 0.01 noise threshold. Naive Bayes and static popularity scored about 0.69, while the constant rate tied all regions (0.50).
+
+For example, the weekend effect in logistic regression lowers every region's predicted probability relative to Monday. If fewer regions have traps on weekends, this can improve log-loss while their order and day AUC stay the same. The more complex MLP offered no clear advantage here. Recent frequency ranked regions just as well, and logistic regression gave better probability estimates.
+
+\vspace{-5pt}
+\subsection*{4(e) Odds ratios}
+The model predicts higher hit odds for regions that were checked more often recently (Figure~\ref{fig:odds}). Holding the other features fixed, a one-standard-deviation increase in recent logit frequency multiplies the odds by 1.43. Compared with 8+ days since the last hit, odds are slightly higher after one to three days (1.18--1.24) and after four to seven days (1.07). For the same regional history, Tuesday has the highest weekday odds (1.11 times Monday's) and the weekend the lowest (0.44).
+
+\vspace{-5pt}
+\subsection*{4(f) Calibration}
+Both models overestimated the hit rate in their lowest bin and underestimated it in their highest occupied bin (Figure~\ref{fig:cal}). In the middle, predictions were closer to the observed rates, for example about 42\% predicted versus 43\% observed for logistic regression.
+
+\noindent
+\begin{minipage}[t]{.52\linewidth}\vspace{0pt}\centering
+\includegraphics[width=.91\linewidth]{figures/notebook-2/4e-odds-ratios.png}
+\captionof{figure}{4(e) Odds ratios from logistic regression. The red line marks an odds ratio of 1.}\label{fig:odds}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}\vspace{0pt}\centering
+\includegraphics[width=.91\linewidth]{figures/notebook-2/4f-calibration.png}
+\captionof{figure}{4(f) Calibration in six probability intervals.}\label{fig:cal}
+\end{minipage}
+
+\subsection*{4(g) Additional features}
+\textbf{(i)} Figure~\ref{fig:extra} shows the added features. Group A measures the share of the two nearest regions with a hit on the previous measured day. Group B uses the 4(b) logit frequency over 14 and 180 measured days. Group C uses the previous measured day's citywide deployment count, the five-day mean over measured days and the calendar gap since the last measured day (capped at four).
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/notebook-2/4g-extra-features.png}
+\captionof{figure}{Training distributions for the neighbour, time-scale and day-level features.}\label{fig:extra}
+\end{center}
+\textbf{(ii)} All five logistic regression variants kept the three base features from 4(b). We added A, B and C one at a time, then included all six extra features together. For each variant, we chose $C$ from $\{0.01,0.10,1,10\}$ by minimising validation log-loss on the same time-ordered folds as in 4(d). Table~\ref{tab:extra} shows the chosen $C$ and the three scores on the held-out 2025/26 season.
+\begin{center}
+\captionof{table}{Test scores for each logistic regression variant.}\label{tab:extra}
+\begin{tabular}{lrrrr}
+\toprule
+Features & Log-loss & ROC AUC & Day AUC & Selected $C$\\
+\midrule
+Base & 0.60 & 0.73 & 0.71 & 0.10\\
+Base + A & 0.60 & 0.74 & 0.71 & 0.10\\
+Base + B & 0.60 & 0.74 & 0.72 & 0.10\\
+Base + C & 0.59 & 0.74 & 0.71 & 1.00\\
+Base + A + B + C & 0.59 & 0.74 & 0.72 & 0.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{(iii)} Adding B gave the highest day AUC, but the gain over the base model was below 0.01 before rounding. Group A changed little. Group C gave the largest individual reduction in log-loss, and all groups together had the lowest log-loss. Overall, the extra features helped estimate probabilities, with little evidence of better same-day rankings.
