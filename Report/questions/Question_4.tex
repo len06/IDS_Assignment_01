@@ -1,11 +1,11 @@
 \section*{\textbf{\underline{Question 4}}}
 \subsection*{4(a) Training and test days}
-\textbf{(i--iii)} A measured day had at least one deployment in Aachen. For each such day, we predicted whether each of the eight regions had a trap. We trained on 368 days before 1 October 2025 and tested on 238 days in 2025/26. The training hit rate was $1{,}149/2{,}944=39.03\%$. Using this rate for every prediction gave a test log-loss of 0.68.
+\textbf{(i--iii)} A measured day had at least one deployment in Aachen. For each such day, we predicted whether each of the eight regions had a trap. The training split contained 368 measured days before 1 October 2025, and the test split contained 238 measured days in the 2025/26 season. The training hit rate was $1{,}149/2{,}944=39.03\%$. Using this rate for every prediction gave a test log-loss of 0.68.
 
 \textbf{(iv)} A random split could put later observations in the training set, leaking information that would only become available after the day we are trying to predict. Deployment patterns can persist across nearby days or change over time, so mixing dates can make test scores too optimistic. A chronological split lets us learn from past deployments and check whether those patterns still hold in the next season.
 
 \subsection*{4(b) Base features}
-For each region, we used up to 60 previous measured days. The smoothed rate $p=(\mathrm{hits}+1)/(\mathrm{days}+2)$ adds one hit and one miss, keeping $p$ between zero and one for the logit $\log(p/(1-p))$. We grouped calendar days since the last hit into 1, 2, 3, 4--7 and 8+ (including no earlier hit), and combined Saturday and Sunday. The first 20 measured days supplied history. Table~\ref{tab:rows} shows the first five training rows and Figure~\ref{fig:base} shows the feature distributions.
+For each region, we used up to 60 previous measured days. The smoothed rate $p=(\mathrm{hits}+1)/(\mathrm{days}+2)$ adds one hit and one miss, keeping $p$ between zero and one for the logit $\log(p/(1-p))$. We grouped calendar days since the last hit into 1, 2, 3, 4--7 and 8+ (including no earlier hit), and combined Saturday and Sunday. The first 20 training days provided the history for the features, leaving 348 measured days for model training. Table~\ref{tab:rows} shows the first five training rows and Figure~\ref{fig:base} shows the feature distributions.
 
 \begin{center}
 \captionof{table}{First five training rows. A hit means at least one deployment; weekday 5 is the weekend.}\label{tab:rows}
@@ -60,7 +60,7 @@ The model predicts higher hit odds for regions that were checked more often rece
 
 \vspace{-5pt}
 \subsection*{4(f) Calibration}
-Both models overestimated the hit rate in their lowest bin and underestimated it in their highest occupied bin (Figure~\ref{fig:cal}). In the middle, predictions were closer to the observed rates, for example about 42\% predicted versus 43\% observed for logistic regression.
+Both models overestimated the chance of a deployment in their lowest probability group and underestimated it in their highest occupied group (Figure~\ref{fig:cal}). For example, logistic regression predicted 13\% on average in its lowest group, where only 3\% of cases had a deployment, and its predictions were closer to the observed rates in the middle groups.
 
 \noindent
 \begin{minipage}[t]{.52\linewidth}\vspace{0pt}\centering
