@@ -1,7 +1,5 @@
 \section*{\textbf{\underline{Question 3}}}
-\subsection{(a)}
-\subsubsection{(i) \& (ii)}
-Figure \ref{3.a.i} and Figure \ref{3.a.i.2} both plot the number of trap deployments per street on against the mean number of violations per trap deployment on the vertical axis, with marker color representing the mean number of vehicles per deployment. Figure \ref{3.a.i} uses a logarithmic scale for the number of trap deployments while Figure \ref{3.a.i.2} uses a linear one.
+\textbf{(a)} (i) \& (ii) Figure \ref{3.a.i} and Figure \ref{3.a.i.2} both plot the number of trap deployments per street against the mean number of violations per trap deployment on the vertical axis, with marker color representing the mean number of vehicles per deployment. Figure \ref{3.a.i} uses a logarithmic scale for the number of trap deployments while Figure \ref{3.a.i.2} uses a linear one.
 
 \FloatBarrier
 
@@ -21,43 +19,36 @@ Figure \ref{3.a.i} and Figure \ref{3.a.i.2} both plot the number of trap deploym
 
 \FloatBarrier
 
-\subsubsection{(iii)}
-At street level, there is small linear correlation between the number of trap deployments and mean number of violations between per trap location. However, higher traffic streets tend to yield more violations per trap location compared to lower traffic streets. This trend becomes more clear when clustering into regions. In this graph there is correlation between number of trap location, vehicles per trap location and number of violations. 
+(iii) At street level, there is a small linear correlation between the number of trap deployments and mean number of violations per trap location. However, higher traffic streets tend to yield more violations per trap location compared to lower traffic streets. This trend becomes more clear when clustering into regions. In this graph there is correlation between the number of trap locations, vehicles per trap location and number of violations. 
 
 
-\subsection{(b)}
-\subsubsection{(i)}
-The Spearman's rank correlation coefficient between the number of trap deployments of a street and its mean violations per trap deployment is $\rho$ = 0.43 when only considering streets with at least 3 trap deployments. There seems to be a moderate positive association between number of trap location and number of violations. However this association weakens if we only consider streets with at least 10 trap deployments as the coefficient drops to $\rho$ = 0.22. Therefore, this correlation based on the streets we consider.  
+\textbf{(b)} (i) The Spearman's rank correlation coefficient between the number of trap deployments of a street and its mean violations per trap deployment is $\rho$ = 0.43 when only considering streets with at least 3 trap deployments. There seems to be a moderate positive association between the number of trap locations and number of violations. However this association weakens if we only consider streets with at least 10 trap deployments as the coefficient drops to $\rho$ = 0.22. Therefore, this correlation depends on which streets we consider.  
 
-\subsubsection{(ii)}
-The Spearman's rank correlation coefficient between the number of trap deployments of a street and its mean violations per trap deployment is $\rho$ = 0.43 and its 95\% bootstrap confidence interval is [0.25, 0.57]. Therefore it is clearly above 0 and there seems to be a correlation between number of trap deployments and mean number of violations. However the large interval of 0.32 indicates that there are differences for different streets. Since this interval is large, we can not prove the city's intention to increase profit. This could simply be a result of higher traffic leading to a higher number of violations.
+(ii) The Spearman's rank correlation coefficient between the number of trap deployments of a street and its mean violations per trap deployment is $\rho$ = 0.43 and its 95\% bootstrap confidence interval is [0.25, 0.57]. Therefore it is clearly above 0 and there seems to be a correlation between number of trap deployments and mean number of violations. However the large interval of 0.32 indicates that there are differences for different streets. Since this interval is large, we cannot prove the city's intention to increase profit. This could simply be a result of higher traffic leading to a higher number of violations.
 
-\subsection{(c)}
-\subsubsection{(i)}
-If a correlation between the number of trap deployments and the mean vehicles per trap deployment is identified, it would indicate that the city places these traps in high traffic locations. If this correlation is lacking to non-existing, it would indicate that trap deployment is independent of traffic volume. If a correlation between the number of trap deployments and the violation rate is identified, it would indicate that the city places these traps in catch the highest number of violations. If this correlation is lacking to non-existing, it would indicate that the city does not focus on maximizing profits from traffic violations.
+\textbf{(c)} (i) If a correlation between the number of trap deployments and the mean vehicles per trap deployment is identified, it would indicate that the city places these traps in high-traffic locations. If this correlation is lacking to non-existing, it would indicate that trap deployment is independent of traffic volume. If a correlation between the number of trap deployments and the violation rate is identified, it would indicate that the city places these traps to catch the highest number of violations. If this correlation is lacking to non-existing, it would indicate that the city does not focus on maximizing profits from traffic violations.
 
-\subsubsection{(ii)}
+(ii)
+Figure \ref{3.c.ii} and Figure \ref{3.c.ii.2} both plot the number of trap deployments per street on a logarithmic scale. Figure \ref{3.c.ii} plots it against mean vehicles per trap deployment while Figure \ref{3.c.ii.2} plots it against violations per vehicle per street.
+
 \FloatBarrier
 \begin{figure}[hbt!]
     \centering
     \includegraphics[width=0.6\linewidth]{figures/3.c.ii.pdf}
-    \caption{Number of trap deployments (linear scale) versus mean vehicles per deployment per street.}
+    \caption{Number of trap deployments (logarithmic scale) versus mean vehicles per deployment per street.}
     \label{3.c.ii}
 \end{figure}
 
 \begin{figure}[hbt!]
     \centering
     \includegraphics[width=0.6\linewidth]{figures/3.c.ii.2.pdf}
-    \caption{Number of trap deployments (linear scale) versus violations per vehicle per street.}
+    \caption{Number of trap deployments (logarithmic scale) versus violations per vehicle per street.}
     \label{3.c.ii.2}
 \end{figure}
 \FloatBarrier
 
-\subsubsection{(iii)}
-When only considering streets with at least 3 trap deployments, the Spearman's rank correlation coefficient between the number of trap deployments of a street and its mean vehicles per trap deployment is $\rho$ = 0.46 and its 95\% confidence bootstrap interval is [0.28, 0.62]. The coeffcient between number of trap deployments of a street and its violations per vehicles is $\rho$ = -0.08 and its 95\% confidence bootstrap interval is [-0.27, 0.12].
+(iii) When only considering streets with at least 3 trap deployments, the Spearman's rank correlation coefficient between the number of trap deployments of a street and its mean vehicles per trap deployment is $\rho$ = 0.46 and its 95\% bootstrap confidence interval is [0.28, 0.62]. The coefficient between the number of trap deployments of a street and its violations per vehicle is $\rho$ = -0.08 and its 95\% bootstrap confidence interval is [-0.27, 0.12].
 
-\subsubsection{(iv)}
-The results shows a clear correlation between number of trap deployments and mean vehicles per trap deployment while it does not indicate a correlation between number of trap deployments and violations per vehicles. This shows that the correlation that we saw in the previous exercise is due to the correlation between number of violations and traffic volume. These indicate that the city does not explicitly try to maximize profits by monitoring streets with high violation rates but rather just monitors streets with high traffic volume.
+(iv) The results show a clear correlation between number of trap deployments and mean vehicles per trap deployment while it does not indicate a correlation between number of trap deployments and violations per vehicle. This shows that the correlation that we saw in the previous exercise is due to the correlation between number of violations and traffic volume. These indicate that the city does not explicitly try to maximize profits by monitoring streets with high violation rates but rather just monitors streets with high traffic volume.
 
-\subsection{(d)}
-Based on our analysis, the data does not support your claim that the city of Aachen positions speed traps simply to earn money. While streets with more trap deployments do record more total violations per deployment, our results shows that this association is driven by higher traffic volume, whereas there is virtually no association between deployment frequency and the violation rate per vehicle. This shows an association between busy roads and total violation counts in the data, which cannot prove a profit-seeking motive on the part of the city. In fact, a safety-motivated city would look very similar in these measurements, because placing speed traps in high-traffic areas would naturally lead to higher total violation counts even when the share of speeding drivers is no higher. Consequently, our results cannot distinguish between a profit-motivated and a safety-motivated strategy. Furthermore, the dataset we used has clear limitations: it contains neither information on violation severity nor accident and crash statistics to directly evaluate traffic safety risks. For these reasons, sending a letter to the Aachener Zeitung claiming revenue-driven trap placement is not backed by our evidence.
+\textbf{(d)} Based on our analysis, the data does not support your claim that the city of Aachen positions speed traps simply to earn money. While streets with more trap deployments do record more total violations per deployment, our results show that this association is driven by higher traffic volume, whereas there is virtually no association between deployment frequency and the violation rate per vehicle. This shows an association between busy roads and total violation counts in the data, which cannot prove a profit-seeking motive on the part of the city. In fact, a safety-motivated city would look very similar in these measurements, because placing speed traps in high-traffic areas would naturally lead to higher total violation counts even when the share of speeding drivers is no higher. Consequently, our results cannot distinguish between a profit-motivated and a safety-motivated strategy. Furthermore, the dataset we used has clear limitations: it contains neither information on violation severity nor accident and crash statistics to directly evaluate traffic safety risks. For these reasons, sending a letter to the Aachener Zeitung claiming revenue-driven trap placement is not backed by our evidence.
