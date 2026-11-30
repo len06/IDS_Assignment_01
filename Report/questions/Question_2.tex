@@ -14,20 +14,17 @@
 
 \textbf{(b)} (i) Figure \ref{2.b.i} visualizes the sum of squared errors (SSE) for different values of k. This measures the total squared difference between observed and predicted values. Figure \ref{2.b.i.2} depicts the silhouette score for each of those values. This score measures how well a data point fits into its assigned cluster compared to other clusters.
 
-\begin{figure}[]
-\centering
-\begin{minipage}{.5\textwidth}
-  \centering
-  \includegraphics[width=\linewidth]{figures/2.b.i.pdf}
-  \caption{Sum of squared errors for different values for k}
-  \label{2.b.i}
-\end{minipage}%
-\begin{minipage}{.5\textwidth}
-  \centering
-  \includegraphics[width=\linewidth]{figures/2.b.i.2.pdf}
-  \caption{Silhouette score for different values for k}
-  \label{2.b.i.2}
-\end{minipage}
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/2.b.i.pdf}
+    \caption{Sum of squared errors for different values for k}
+    \label{2.b.i}
+\end{figure}
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/2.b.i.2.pdf}
+    \caption{Silhouette score for different values for k}
+    \label{2.b.i.2}
 \end{figure}
 
 (ii) The SSE gradually decreases with increasing values of k. The graph for the silhouette score has a maximum at k=2 and it then decreases to a minimum at k=7. After which the score fluctuates between 0.37 and 0.41.
