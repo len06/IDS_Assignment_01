@@ -1,1 +1,79 @@
 \section*{\textbf{\underline{Question 2}}}
+\subsection{(a)}
+\subsubsection{(i)}
+The centroids was computed as the mean of all street nodes for a given street. The middle node was node closest to the middle of the street on the street's largest axis.
+
+\subsubsection{(ii)}
+The median distance between centroid and middle node was 105.01m. The maximum distance belonged to Monschauer Straße with a distance of 1129.86m. Its nodes are visually represented in Figure \ref{2.a.ii}.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/2.a.ii.pdf}
+    \caption{Visual representation of Monschauer Straße nodes. The centroid (green) and middle node (light blue) are highlighted}
+    \label{2.a.ii}
+\end{figure}
+
+\subsubsection{(iii)}
+Using the centroid as the street representative can cause potential downsides. Because we use a single point as a representative, two street nodes with a large distance between them, are represented as the same point. Furthermore, outlier in street nodes influence the centroid more heavily, potentially leading to a unfitting representative.
+
+\subsection{(b)}
+
+\subsubsection{(i)}
+Figure \ref{2.b.i} visualizes the sum of squared errors (SSE) for different values of k. This measures the total squared difference between observed and predicted values Figure \ref{2.b.i.2} depicts the silhouette score for each of those values. This score measures how well a data point fits into its assigned cluster compared to other clusters.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/2.b.i.pdf}
+  \caption{Sum of squared errors for different values for k}
+  \label{2.b.i}
+\end{minipage}%
+\begin{minipage}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/2.b.i.2.pdf}
+  \caption{Silhouette score for different values for k}
+  \label{2.b.i.2}
+\end{minipage}
+\end{figure}
+
+\subsubsection{(ii)}
+The SSE gradually decreases with increasing values of k. The graph for the silhouette score has a maximum at k=2 and it then decreases to a minimum at k=7. After which the score fluctuate between 0.37 and 0.41.
+
+These plots indicate that the value k=13 is optimal, due to its low SSE and local maximum silhouette score, Only k=2 results in a higher silhouette score, however it also has the highest SSE and therefore is not an optimal choice.
+
+\subsection{(c)}
+\subsubsection{(i)}
+Figure \ref{2.c.i} illustrates the clusters crated by using K-Means with k=8. In that Figure each street is represented by the middle node. For each cluster the region center are marked by a black x. The regions are ranked based on number of trap deployments. Region 0 has the most trap deployments and region 7 has the least.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/2.c.i.pdf}
+    \caption{Cluster of middle nodes (regions) with region centers marked by black x. Regions are ranked by number of trap deployments with 0 having the most and 7 having the least}
+    \label{2.c.i}
+\end{figure}
+
+\subsubsection{(ii)}
+The Table \ref{2.c.ii} shows the summary for each region. It includes the region rank, number of streets, number of trap deployments and its share in \%
+\begin{table}[]
+    \centering
+    \begin{tabular}{c|c|c| c}
+    Region   & Streets & Trap deployments & Share \\
+    0     &  27 & 502 & 19.58 \\
+    1     &  17 & 425 & 16.58 \\
+    2     &  27 & 391 & 15.25 \\
+    3     &  12 & 343 & 13.38 \\
+    4     &  22 & 311 & 12.13\\
+    5     &  25 & 286 & 11.15 \\
+    6     &  17 & 175 & 6.83 \\
+    7     &  13 & 131 & 5.11 \\
+    \end{tabular}
+    \caption{Region summary}
+    \label{2.c.ii}
+\end{table}
+
+\subsubsection{(iii)}
+The choice for using k = 8 provides a tradeoff between overfitting to the data and a high silhouette score. If k was higher, our clustering would be worse at predicting the next trap deployment due to overfitting to training data. If k was lower, our clustering would not have enough expressiveness to accurately presents the different regions and would be underfitting.
+
+\subsection{(d)}
+Some possible limitations of our approach are the following: K-means usage and choice of representatives. The downside of using K-means to cluster data is the assumption of spherical data clusters. If the shape of actual clusters Is irregular, K-means will struggle to accurately depict those clusters. Another limitation of this approach is the representation of the streets. We use a single point to represent a single street, which does not take the length of the street into account. Two traps deployed on the opposite ends of a street are counted as the same point, while they can be large distance apart. 
