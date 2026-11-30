@@ -85,4 +85,4 @@ Base + A + B + C & 0.59 & 0.74 & 0.72 & 0.10\\
 \bottomrule
 \end{tabular}
 \end{minipage}\par
-(iii) Adding B gave the highest day AUC, but the gain over the base model was below 0.01 before rounding. Group A changed little. Group C gave the largest individual reduction in log-loss, and all groups together had the lowest log-loss. Overall, the extra features helped estimate probabilities, with little evidence of better same-day rankings.
+(iii) The short- and long-term frequency features (B) gave the highest observed day AUC, just under 0.01 above the base model before rounding. Following the rule in 4(d), we treat day AUC differences of 0.01 or less as noise because the test set covers only 238 measured days. Adding the previous day's activity in nearby regions (A) left log-loss at 0.60 and day AUC at 0.71 after rounding. The day-level features (C) gave the largest drop in log-loss of any single group, and combining all three gave the lowest log-loss overall. The added features helped estimate probabilities, with little evidence of better rankings within a day.
